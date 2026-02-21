@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Food Analysis - Manual Entry</title>
+<style>
+  body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #f4fbfd;
+    font-family: Arial, sans-serif;
+  }
+  .phone {
+    width: 280px;
+    height: 560px;
+    background: white;
+    border-radius: 28px;
+    border: 4px solid #0f172a;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-y: auto;
+  }
+  h2 {
+    color: #0f172a;
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+  input[type="text"] {
+    width: 90%;
+    padding: 12px;
+    font-size: 16px;
+    border: 2px solid #0077b6;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  button {
+    background: #0077b6;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-bottom: 20px;
+  }
+  button:hover {
+    background: #005f86;
+  }
+  .card {
+    width: 90%;
+    background: #f9f9f9;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: left;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    font-size: 14px;
+  }
+  .card h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 16px;
+    color: #0f172a;
+  }
+  .status {
+    font-weight: bold;
+    color: #b91c1c; /* red for unsafe */
+    margin: 8px 0;
+  }
+  .suggest {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #0077b6;
+  }
+</style>
+</head>
+<body>
+  <div class="phone">
+    <h2>Manual Entry</h2>
+    <input type="text" value="Pizza">
+    <button>Analyze</button>
+    
+    <!-- Analysis Card -->
+    <div class="card">
+      <h3>Food Item: Pizza</h3>
+      <p><strong>Calories:</strong> 285 kcal</p>
+      <p><strong>Fat:</strong> 10.4 g</p>
+      <p><strong>Sugar:</strong> 3.8 g</p>
+      <p><strong>Sodium:</strong> 640 mg</p>
+      <p class="status">⚠️ Unsafe (High sodium & fat for your profile)</p>
+      <p class="suggest"><strong>Suggested Alternatives:</strong> Vegetable Salad or Grilled Sandwich</p>
+    </div>
+  </div>
+</body>
+</html>

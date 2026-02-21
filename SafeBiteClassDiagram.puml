@@ -1,0 +1,36 @@
+@startuml
+title SafeBite Class Diagram (Simple)
+
+class User {
+    - userId: int
+    - name: String
+    - email: String
+    + login()
+    + register()
+}
+
+class Meal {
+    - mealId: int
+    - date: Date
+    + addFoodItem()
+}
+
+class FoodItem {
+    - name: String
+    - calories: float
+}
+
+class NutritionAnalysis {
+    + calculateNutrition()
+}
+
+class RecommendationEngine {
+    + generateRecommendations()
+}
+
+User "1" --> "0..*" Meal : owns
+Meal "1" --> "0..*" FoodItem : contains
+NutritionAnalysis --> Meal : analyzes
+RecommendationEngine --> NutritionAnalysis : uses
+
+@enduml

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FULLFILL Donation Process Flow</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            color: #2d3748;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+            background: linear-gradient(120deg, #2c3e50 0%, #3498db 100%);
+            border-radius: 12px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .flow-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .flow-step {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            position: relative;
+            border-left: 5px solid #3498db;
+        }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .step-icon {
+            width: 60px;
+            height: 60px;
+            background: #3498db;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .step-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+        
+        .step-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        
+        .step-details {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .step-details h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #3498db;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .step-details ul {
+            list-style: none;
+            padding-left: 5px;
+        }
+        
+        .step-details li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .step-details li:before {
+            content: "•";
+            color: #3498db;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+        }
+        
+        .security-section {
+            background: linear-gradient(135deg, #2c3e50 0%, #4a6580 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .security-section h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+        
+        .security-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .security-feature {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .security-feature i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #3498db;
+        }
+        
+        .legend {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .color-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+        
+        .user-app {
+            background-color: #a3d9ff;
+        }
+        
+        .ai-iot {
+            background-color: #96f7d2;
+        }
+        
+        .blockchain {
+            background-color: #d0b3ff;
+        }
+        
+        .error-flow {
+            background-color: #ffadad;
+        }
+        
+        @media (max-width: 900px) {
+            .step-content {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>FULLFILL Donation Process Flow</h1>
+            <p class="subtitle">From donation initiation to final delivery - a seamless, secure process</p>
+        </header>
+        
+        <div class="flow-container">
+            <div class="flow-step">
+                <div class="step-header">
+                    <div class="step-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h2 class="step-title">Donor Initiates Donation</h2>
+                </div>
+                <div class="step-content">
+                    <div class="step-details">
+                        <h3><i class="fas fa-user"></i> Donor Actions</h3>
+                        <ul>
+                            <li>Donor opens FULLFILL mobile app (Flutter)</li>
+                            <li>Enters food details (type, quantity, expiry)</li>
+                            <li>Uploads photo of the food</li>
+                            <li>Specifies pickup location and time</li>
+                        </ul>
+                    </div>
+                    <div class="step-details">
+                        <h3><i class="fas fa-robot"></i> System Processing</h3>
+                        <ul>
+                            <li>System acknowledges donation request</li>
+                            <li>Generates temporary donation ID</li>
+                            <li>Notifies nearby volunteers</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flow-step">
+                <div class="step-header">
+                    <div class="step-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h2 class="step-title">AI Food Safety Check</h2>
+                </div>
+                <div class="step-content">
+                    <div class="step-details">
+                        <h3><i class="fas fa-cogs"></i> AI Analysis (TensorFlow)</h3>
+                        <ul>
+                            <li>AI analyzes food images for freshness</li>
+                            <li>Checks for spoilage indicators (color, texture)</li>
+                            <li>Validates expiry date against database</li>
+                            <li>Marks food as Safe/Unsafe for consumption</li>
+                        </ul>
+                    </div>
+                    <div class="step-details">
+                        <h3><i class="fas fa-exchange-alt"></i> Process Flow</h3>
+                        <ul>
+                            <li>If Unsafe: Alert donor, process stops</li>
+                            <li>If Safe: Food data proceeds to next step</li>
+                            <li>Donor receives immediate notification</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flow-step">
+                <div class="step-header">
+                    <div class="step-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <h2 class="step-title">Hyperledger Fabric & Blockchain</h2>
+                </div>
+                <div class="step-content">
+                    <div class="step-details">
+                        <h3><i class="fas fa-project-diagram"></i> Blockchain Process</h3>
+                        <ul>
+                            <li>AI (TensorFlow) starts tamper-proof recording</li>
+                            <li>Creates traceable record on blockchain</li>
+                            <li>Stores tamper-proof details (donor, food type, quantity)</li>
+                            <li>Records timestamps for each process step</li>
+                        </ul>
+                    </div>
+                    <div class="step-details">
+                        <h3><i class="fas fa-bell"></i> Volunteer Notification</h3>
+                        <ul>
+                            <li>System notifies available volunteers</li>
+                            <li>Volunteer accepts pickup request</li>
+                            <li>Donor receives volunteer details</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="security-section">
+                <h2>Security & Compliance</h2>
+                <div class="security-features">
+                    <div class="security-feature">
+                        <i class="fas fa-lock"></i>
+                        <h3>JWT Authentication</h3>
+                        <p>Secure access control for all users</p>
+                    </div>
+                    <div class="security-feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>GDPR Compliance</h3>
+                        <p>Full data privacy protection</p>
+                    </div>
+                    <div class="security-feature">
+                        <i class="fas fa-certificate"></i>
+                        <h3>HACCP Standards</h3>
+                        <p>Food safety management system</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flow-step">
+                <div class="step-header">
+                    <div class="step-icon">
+                        <i class="fas fa-truck-loading"></i>
+                    </div>
+                    <h2 class="step-title">Volunteer Pickup & IoT Monitoring</h2>
+                </div>
+                <div class="step-content">
+                    <div class="step-details">
+                        <h3><i class="fas fa-route"></i> Pickup Process</h3>
+                        <ul>
+                            <li>Local volunteers notified and assigned</li>
+                            <li>Volunteer picks up food from donor</li>
+                            <li>Identity verification via OTP</li>
+                            <li>Food transferred to IoT smart bag</li>
+                        </ul>
+                    </div>
+                    <div class="step-details">
+                        <h3><i class="fas fa-temperature-low"></i> IoT Monitoring (Raspberry Pi)</h3>
+                        <ul>
+                            <li>Live temperature and humidity monitoring</li>
+                            <li>DHT11 sensors ensure optimal conditions</li>
+                            <li>Continuous monitoring until handover</li>
+                            <li>If unsafe: Alert volunteer/donor immediately</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flow-step">
+                <div class="step-header">
+                    <div class="step-icon">
+                        <i class="fas fa-people-carry"></i>
+                    </div>
+                    <h2 class="step-title">Delivery & Receiver Handover</h2>
+                </div>
+                <div class="step-content">
+                    <div class="step-details">
+                        <h3><i class="fas fa-truck"></i> Delivery Process</h3>
+                        <ul>
+                            <li>Volunteer delivers food to recipient</li>
+                            <li>Real-time journey tracking</li>
+                            <li>Monitoring record updated upon delivery</li>
+                            <li>Identity verification at handover</li>
+                        </ul>
+                    </div>
+                    <div class="step-details">
+                        <h3><i class="fas fa-clipboard-check"></i> Receiver Traceability & Feedback</h3>
+                        <ul>
+                            <li>Recipient submits feedback on food quality</li>
+                            <li>Ensures safety and accountability</li>
+                            <li>Donor notified of successful delivery</li>
+                            <li>Blockchain record updated and finalized</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <div class="color-box user-app"></div>
+                <span>User/App Action</span>
+            </div>
+            <div class="legend-item">
+                <div class="color-box ai-iot"></div>
+                <span>AI/IOT Process</span>
+            </div>
+            <div class="legend-item">
+                <div class="color-box blockchain"></div>
+                <span>Blockchain Action</span>
+            </div>
+            <div class="legend-item">
+                <div class="color-box error-flow"></div>
+                <span>Error Flow</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

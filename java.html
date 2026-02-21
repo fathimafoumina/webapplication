@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartMeal+ Voice Logger</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      text-align: center;
+    }
+    h1 {
+      color: #2c3e50;
+    }
+    #foodList {
+      margin-top: 20px;
+      text-align: left;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    li {
+      font-size: 20px;
+      padding: 5px 0;
+    }
+    button {
+      font-size: 18px;
+      padding: 10px 20px;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>SmartMeal+ Voice Food Logger</h1>
+  <div id="status">Press the button and speak your food item</div>
+  <button id="voiceBtn">Start Listening</button>
+  
+  <ul id="foodList"></ul>
+
+  <script>
+    const voiceBtn = document.getElementById('voiceBtn');
+    const statusDiv = document.getElementById('status');
+    const foodList = document.getElementById('foodList');
+
+    // Check for SpeechRecognition API support
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+      statusDiv.innerText = "Your browser does not support Speech Recognition.";
+      voiceBtn.disabled = true;
+    } else {
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.continuous = false;
+      recognition.interimResults = false;
+
+      recognition.onstart = () => {
+        statusDiv.innerText = "Listening... Speak now!";
+        voiceBtn.innerText = "Stop Listening";
+      };
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        statusDiv.innerText = "You said: " + transcript;
+        // Add food item to list
+        const li = document.createElement('li');
+        li.textContent = transcript;
+        foodList.appendChild(li);
+      };
+
+      recognition.onerror = (event) => {
+        statusDiv.innerText = "Error: " + event.error;
+      };
+
+      recognition.onend = () => {
+        statusDiv.innerText = "Press the button and speak your food item";
+        voiceBtn.innerText = "Start Listening";
+      };
+
+      let listening = false;
+      voiceBtn.addEventListener('click', () => {
+        if (!listening) {
+          recognition.start();
+          listening = true;
+        } else {
+          recognition.stop();
+          listening = false;
+        }
+      });
+    }
+  </script>
+</body>
+</html>

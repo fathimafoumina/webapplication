@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartMeal+ Voice Logger</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .app-container {
+      width: 375px;
+      height: 667px;
+      background: #fff;
+      border-radius: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Header */
+    .header {
+      background: #3498db;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    /* Content area */
+    .content {
+      flex: 1;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Buttons */
+    button {
+      font-size: 18px;
+      padding: 12px 20px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 12px;
+      background-color: #3498db;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+    }
+    button:active {
+      background-color: #2980b9;
+    }
+
+    #status {
+      font-size: 16px;
+      color: #27ae60;
+      margin: 5px 0 10px 0;
+      text-align: center;
+    }
+
+    /* Food list */
+    #foodList {
+      list-style: none;
+      padding-left: 0;
+      flex-grow: 1;
+      overflow-y: auto;
+      margin-bottom: 10px;
+    }
+    li {
+      background: #ecf0f1;
+      margin: 5px 0;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+    }
+
+    /* Analysis result */
+    #analysis {
+      margin-top: 10px;
+      font-size: 16px;
+      color: #e67e22;
+      text-align: center;
+    }
+
+    /* Navigation bar */
+    .nav-bar {
+      background: #3498db;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+    }
+    .nav-bar div {
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div class="header">SmartMeal+</div>
+    <div class="content">
+      <button id="voiceBtn">Start Voice Input</button>
+      <div id="status">Log your food using voice</div>
+      <ul id="foodList"></ul>
+      <button id="analyzeBtn">Analyze Input</button>
+      <div id="analysis"></div>
+    </div>
+    <div class="nav-bar">
+      <div>Home</div>
+      <div>History</div>
+      <div>Profile</div>
+    </div>
+  </div>
+
+  <script>
+    const voiceBtn = document.getElementById('voiceBtn');
+    const statusDiv = document.getElementById('status');
+    const foodList = document.getElementById('foodList');
+    const analyzeBtn = document.getElementById('analyzeBtn');
+    const analysisDiv = document.getElementById('analysis');
+
+    // Voice input
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.interimResults = false;
+      recognition.continuous = false;
+
+      recognition.onstart = () => {
+        statusDiv.innerText = "Listening... Speak now!";
+        voiceBtn.innerText = "Stop Listening";
+      };
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        statusDiv.innerText = "You said: " + transcript;
+
+        const li = document.createElement('li');
+        li.textContent = transcript + " (Voice)";
+        const time = new Date().toLocaleTimeString();
+        li.textContent += ` - ${time}`;
+        foodList.appendChild(li);
+      };
+
+      recognition.onerror = (event) => {
+        statusDiv.innerText = "Error: " + event.error;
+      };
+
+      recognition.onend = () => {
+        statusDiv.innerText = "Log your food using voice";
+        voiceBtn.innerText = "Start Voice Input";
+      };
+
+      let listening = false;
+      voiceBtn.addEventListener('click', () => {
+        if (!listening) {
+          recognition.start();
+          listening = true;
+        } else {
+          recognition.stop();
+          listening = false;
+        }
+      });
+    } else {
+      statusDiv.innerText = "Speech Recognition not supported on this device/browser.";
+      voiceBtn.disabled = true;
+    }
+
+    // Analyze last input
+    analyzeBtn.addEventListener('click', () => {
+      const items = foodList.getElementsByTagName('li');
+      if (items.length === 0) {
+        analysisDiv.innerText = "No food items to analyze.";
+        return;
+      }
+
+      const lastItem = items[items.length - 1].textContent;
+      // Placeholder analysis: simulate calories and food type
+      const fakeCalories = Math.floor(Math.random() * 500) + 50;
+      analysisDiv.innerText = `Analysis of "${lastItem}": Approx. ${fakeCalories} kcal, Food type: Mixed`;
+    });
+  </script>
+</body>
+</html>
+  

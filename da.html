@@ -1,0 +1,62 @@
+ <!DOCTYPE html>
+ <html>
+ <head>
+ <meta charset="UTF-8">
+ <title>Registration Form</title>
+ <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+ <style>
+    body { font-family: Arial; margin: 20px; }
+    form { max-width: 350px; margin: auto; }
+    label { display: block; margin-top: 10px; }
+    input { width: 100%; padding: 5px; }
+    .error { color: red; font-size: 0.85em; }
+ </style>
+ </head>
+ <body>
+ <h3>Registration Form</h3>
+ <form id="regForm">
+   Name:   <input type="text" id="name">
+   <span class="error" id="nameError"></span>  
+    Email:    <input type="text" id="email">
+ <span class="error" id="emailError"></span>
+   Phone:    <input type="text" id="phone">
+ <span class="error" id="phoneError"></span>
+   Password:    <input type="password" id="password">
+ <span class="error" id="passError"></span>
+  
+    <br><br>
+    <button type="submit">Register</button>
+ </form>
+ <script>
+ $(function(){
+    // Declare regex patterns
+    const namePattern  = /^[A-Za-z ]{3,}$/;
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phonePattern = /^\d{10}$/;
+    const passPattern  = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[\W_]).{8,}$/;
+    $("#regForm").submit(function(e){
+        e.preventDefault();
+        $(".error").text(""); 
+        let valid = true;
+        if(!namePattern.test($("#name").val().trim())){
+            $("#nameError").text("Min 3 letters");
+            valid = false;
+        }
+        if(!emailPattern.test($("#email").val().trim())){
+            $("#emailError").text("Invalid email");
+            valid = false;
+        }
+        if(!phonePattern.test($("#phone").val().trim())){
+            $("#phoneError").text("10 digits only");
+            valid = false;
+        }
+        if(!passPattern.test($("#password").val())){
+            $("#passError").text("Weak password");
+            valid = false;
+        }
+        if(valid) { alert("Registration Successful!"); this.reset(); }
+    });
+ });
+ </script>
+ </body>
+ </html>
